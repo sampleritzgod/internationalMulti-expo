@@ -1,0 +1,64 @@
+// Prisma schema for International & Multi-Field Expo Ghazipur 2026
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Exhibitor registration submissions
+model Exhibitor {
+  id        String   @id @default(cuid())
+  company   String
+  owner     String
+  email     String
+  phone     String
+  industry  String
+  stallType String
+  status    String   @default("pending") // pending | approved | rejected
+  createdAt DateTime @default(now())
+
+  @@index([email])
+  @@index([createdAt])
+}
+
+/// Contact form messages
+model Contact {
+  id        String   @id @default(cuid())
+  name      String
+  company   String?
+  email     String
+  phone     String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([read])
+}
+
+/// Gallery images managed by admin
+model GalleryImage {
+  id        String   @id @default(cuid())
+  title     String
+  url       String
+  alt       String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([order])
+}
+
+/// FAQ entries managed by admin
+model Faq {
+  id        String   @id @default(cuid())
+  question  String
+  answer    String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([order])
+}
